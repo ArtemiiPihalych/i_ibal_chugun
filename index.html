@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>КИБЕР-ТЕСТ 2077</title>
+    <style>
+        @font-face {
+            font-family: 'MyCyberFont';
+            src: url('Orbitron Bold.ttf'); 
+        }
+
+        body {
+            background-color: #050505;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            color: #00f3ff;
+            font-family: 'MyCyberFont', sans-serif; 
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            line-height: 1.2;
+        }
+
+        .cyber-btn {
+            background: transparent;
+            color: #ff00ff;
+            font-family: 'MyCyberFont', sans-serif;
+            font-size: 24px;
+            padding: 20px 50px;
+            border: 2px solid #ff00ff;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 0 10px #ff00ff, inset 0 0 10px #ff00ff;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cyber-btn:hover {
+            background: #ff00ff;
+            color: #000;
+            box-shadow: 0 0 30px #ff00ff, inset 0 0 20px #ff00ff;
+        }
+
+        #explosion-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            background: rgba(0,0,0,1);
+        }
+        
+        #explosion-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #result-modal {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid #00f3ff;
+            padding: 40px;
+            z-index: 20;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 243, 255, 0.5);
+            min-width: 350px;
+        }
+
+        .result-header {
+            margin-top: 0;
+            color: #888;
+            font-size: 18px;
+        }
+
+        .result-text {
+            font-size: 28px;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+        
+        .positive { color: #ff003c; text-shadow: 0 0 15px red; } 
+        .negative { color: #00f3ff; text-shadow: 0 0 15px cyan; }
+
+        .close-btn {
+            margin-top: 10px;
+            padding: 10px 30px;
+            border: 1px solid #00f3ff;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-family: 'MyCyberFont', sans-serif;
+            text-transform: uppercase;
+        }
+        .close-btn:hover { background: #00f3ff; color: black; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-menu">
+        <h1>ОНЛАЙН ТЕСТ НА ВИЧ<br>V.2.077</h1>
+        <button class="cyber-btn" onclick="startSequence()">ЗАПУСТИТЬ ТЕСТ</button>
+    </div>
+
+    <div id="explosion-layer">
+        <img id="explosion-img" src="explosion.gif" alt="BOOM">
+    </div>
+
+    <div id="result-modal">
+        <h2 class="result-header">АНАЛИЗ ЗАВЕРШЕН</h2>
+        <div id="result-text" class="result-text">Обработка...</div>
+        <button class="close-btn" onclick="location.reload()">ПРОЙТИ ЕЩЁ РАЗ</button>
+    </div>
+
+    <script>
+        function startSequence() {
+            const explosionLayer = document.getElementById('explosion-layer');
+            const explosionImg = document.getElementById('explosion-img');
+            const mainMenu = document.getElementById('main-menu');
+
+            mainMenu.style.display = 'none';
+            
+            const currentSrc = explosionImg.src;
+            explosionImg.src = "";
+            explosionImg.src = currentSrc;
+
+            explosionLayer.style.display = 'flex';
+
+            const gifDuration = 600; 
+
+            setTimeout(() => {
+                explosionLayer.style.display = 'none';
+                showResult();
+            }, gifDuration);
+        }
+
+        function showResult() {
+            const modal = document.getElementById('result-modal');
+            const resText = document.getElementById('result-text');
+            
+            modal.style.display = 'block';
+
+            if (Math.random() < 0.5) {
+                resText.innerHTML = "ПОЗДРАВЛЯЕМ<br><br><span class='positive'>У ВАС ЕСТЬ ВИЧ [</span>";
+            } else {
+                resText.innerHTML = "К СОЖАЛЕНИЮ<br><br><span class='negative'>У ВАС НЕТ ВИЧ (</span>";
+            }
+        }
+    </script>
+</body>
+</html>
