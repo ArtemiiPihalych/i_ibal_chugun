@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>КИБЕР-ТЕСТ 2077</title>
+    <title>КИБЕР-ТЕСТ НА ВИЧ ОНЛАЙН</title>
     <style>
         @font-face {
             font-family: 'MyCyberFont';
@@ -118,6 +118,21 @@
             text-transform: uppercase;
         }
         .close-btn:hover { background: #00f3ff; color: black; }
+
+        .disclaimer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: rgba(0, 243, 255, 0.5); /* Полупрозрачный голубой */
+            font-size: 14px;
+            font-family: 'MyCyberFont', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 5; /* Чтобы было видно поверх фона, но под взрывом */
+            pointer-events: none; /* Чтобы сквозь текст можно было кликать */
+        }
     </style>
 </head>
 <body>
@@ -135,6 +150,10 @@
         <h2 class="result-header">АНАЛИЗ ЗАВЕРШЕН</h2>
         <div id="result-text" class="result-text">Обработка...</div>
         <button class="close-btn" onclick="location.reload()">ПРОЙТИ ЕЩЁ РАЗ</button>
+    </div>
+
+    <div class="disclaimer">
+        ВНИМАНИЕ: Результат не является медицинским диагнозом.
     </div>
 
     <script>
